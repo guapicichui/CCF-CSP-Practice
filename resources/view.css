@@ -1,0 +1,23 @@
+body { margin: 0 auto; max-width: 900px; padding: 1.5rem clamp(16px,4vw,48px) 4rem; font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+header { padding: 1em 0 1.4em; border-bottom: 1px solid var(--vscode-panel-border); margin-bottom: 1.6em; }
+header>small { color: var(--vscode-textLink-foreground); font: 600 12px var(--vscode-editor-font-family); letter-spacing: .08em; }
+h1 { font-size: 1.8em; margin: .2em 0 .4em; font-weight: 650; line-height: 1.45; }
+h2 { margin: 1.6em 0 .5em; font-size: 1.26em; font-weight: 600; }
+h3 { margin: 1.2em 0 .4em; font-size: 1.08em; }
+header div, summary, small, .muted { color: var(--vscode-descriptionForeground); font-size: .92em; }
+pre, code { font-family: var(--vscode-editor-font-family); }
+pre { border: 1px solid var(--vscode-panel-border); border-radius: 5px; padding: 12px 16px; margin: .4em 0 1em; overflow: auto; line-height: 1.6; background: var(--vscode-textCodeBlock-background); }
+pre code { color: var(--vscode-editor-foreground); }
+blockquote { padding: .4em 1em; font-size: .9em; margin: 1em 0; border-left: 3px solid var(--vscode-textLink-foreground); background: var(--vscode-textBlockQuote-background); }
+img { display:block; max-width: 100%; margin: 1em auto; background: #fff; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .45em .8em; text-align: left; border-bottom: 1px solid var(--vscode-panel-border); }
+th { background: var(--vscode-textCodeBlock-background); }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+.katex { font-size: 1.1em; }
+.pass { color: var(--vscode-testing-iconPassed); }
+.fail { color: var(--vscode-errorForeground); }
+summary { cursor:pointer; padding: 8px 0; }
+details { padding: .4em 0; border-bottom: 1px solid var(--vscode-panel-border); }
+.diff { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(205px,100%),1fr)); gap: 12px; }
+.diff>div { min-width:0; }

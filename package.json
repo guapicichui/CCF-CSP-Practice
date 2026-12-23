@@ -1,0 +1,287 @@
+{
+  "name": "csp-for-vscode",
+  "displayName": "CCF CSP Practice",
+  "description": "在曙梦 OJ 练习 CCF CSP 历年真题，支持 C++20 本地样例测试、在线提交和成绩跟踪。",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.134.0"
+  },
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "受限模式只能浏览题面，不能创建或运行源码、提交代码。",
+      "restrictedConfigurations": [
+        "csp.compilerPath",
+        "csp.compilerArgs",
+        "csp.workspaceRoot"
+      ]
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "csp.actions",
+        "title": "打开操作列表",
+        "category": "CSP",
+        "icon": "$(ellipsis)"
+      },
+      {
+        "command": "csp.syncTraining",
+        "title": "刷新题库",
+        "category": "CSP",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "csp.searchProblem",
+        "title": "搜索题目",
+        "category": "CSP",
+        "icon": "$(search)"
+      },
+      {
+        "command": "csp.openProblem",
+        "title": "打开题目",
+        "category": "CSP",
+        "icon": "$(book)"
+      },
+      {
+        "command": "csp.refreshProblem",
+        "title": "重新下载当前题面",
+        "category": "CSP",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "csp.addSample",
+        "title": "添加自定义样例",
+        "category": "CSP",
+        "icon": "$(add)"
+      },
+      {
+        "command": "csp.runSamples",
+        "title": "运行全部样例",
+        "category": "CSP",
+        "icon": "$(play)"
+      },
+      {
+        "command": "csp.runSample",
+        "title": "运行单个样例",
+        "category": "CSP",
+        "icon": "$(run-below)"
+      },
+      {
+        "command": "csp.cancelRun",
+        "title": "取消运行",
+        "category": "CSP",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "csp.login",
+        "title": "登录曙梦 OJ",
+        "category": "CSP",
+        "icon": "$(account)"
+      },
+      {
+        "command": "csp.logout",
+        "title": "退出登录",
+        "category": "CSP",
+        "icon": "$(sign-out)"
+      },
+      {
+        "command": "csp.submit",
+        "title": "提交当前题目",
+        "category": "CSP",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "csp.refreshRecord",
+        "title": "查询评测记录",
+        "category": "CSP",
+        "icon": "$(history)"
+      },
+      {
+        "command": "csp.syncProgress",
+        "title": "同步历史成绩",
+        "category": "CSP",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "csp.showDiagnostics",
+        "title": "查看脱敏诊断",
+        "category": "CSP",
+        "icon": "$(output)"
+      }
+    ],
+    "configuration": {
+      "title": "CCF CSP Practice",
+      "properties": {
+        "csp.requestTimeoutMs": {
+          "type": "integer",
+          "default": 15000,
+          "minimum": 1000,
+          "maximum": 120000,
+          "description": "访问曙梦 OJ 的单次请求超时（毫秒）。"
+        },
+        "csp.compilerPath": {
+          "type": "string",
+          "default": "g++",
+          "description": "G++ 可执行文件名或路径。"
+        },
+        "csp.compilerArgs": {
+          "type": "array",
+          "default": [
+            "-std=c++20",
+            "-O2"
+          ],
+          "description": "编译参数，每个数组元素是一个独立参数。",
+          "items": {
+            "type": "string"
+          }
+        },
+        "csp.workspaceRoot": {
+          "type": "string",
+          "default": "",
+          "description": "训练目录，相对于选中的工作区文件夹，也可使用该文件夹内的绝对路径。"
+        },
+        "csp.compareMode": {
+          "type": "string",
+          "default": "normalized",
+          "description": "样例输出比较方式。",
+          "enum": [
+            "normalized",
+            "strict"
+          ]
+        },
+        "csp.refreshIntervalMinutes": {
+          "type": "integer",
+          "default": 0,
+          "description": "题库自动刷新间隔（分钟）。0 表示首次同步后仅手动刷新。",
+          "minimum": 0,
+          "maximum": 43200
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "csp",
+          "title": "CCF CSP Practice",
+          "icon": "resources/csp.svg"
+        }
+      ]
+    },
+    "views": {
+      "csp": [
+        {
+          "id": "csp.training",
+          "name": "历年真题",
+          "contextualTitle": "CCF CSP Practice"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "csp.searchProblem",
+          "when": "view == csp.training",
+          "group": "navigation@1"
+        },
+        {
+          "command": "csp.syncTraining",
+          "when": "view == csp.training",
+          "group": "navigation@2"
+        },
+        {
+          "command": "csp.syncProgress",
+          "when": "view == csp.training",
+          "group": "navigation@3"
+        },
+        {
+          "command": "csp.actions",
+          "when": "view == csp.training",
+          "group": "navigation@4"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "csp.runSamples",
+          "when": "csp.bound && !csp.running && isWorkspaceTrusted",
+          "group": "navigation@1"
+        },
+        {
+          "command": "csp.runSample",
+          "when": "csp.bound && !csp.running && isWorkspaceTrusted",
+          "group": "navigation@2"
+        },
+        {
+          "command": "csp.addSample",
+          "when": "csp.bound && !csp.running && isWorkspaceTrusted",
+          "group": "navigation@3"
+        },
+        {
+          "command": "csp.submit",
+          "when": "csp.bound && !csp.running && isWorkspaceTrusted",
+          "group": "navigation@4"
+        },
+        {
+          "command": "csp.cancelRun",
+          "when": "csp.running",
+          "group": "navigation@1"
+        },
+        {
+          "command": "csp.refreshProblem",
+          "when": "activeWebviewPanelId == csp.problem",
+          "group": "navigation@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "csp.openProblem",
+          "when": "view == csp.training && viewItem == problem",
+          "group": "inline"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "csp.training",
+        "contents": "[同步 CSP 题库](command:csp.syncTraining)\n已下载的题目可离线查看。"
+      }
+    ]
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "esbuild src/extension.ts --bundle --platform=node --target=node22 --external:vscode --outfile=dist/extension.js && node scripts/assets.cjs",
+    "test": "tsx --test test/*.test.ts",
+    "test:host": "npm run build && node scripts/test-host.cjs",
+    "vscode:prepublish": "npm run check && npm run build",
+    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license"
+  },
+  "dependencies": {
+    "@vscode/markdown-it-katex": "^1.1.2",
+    "katex": "^0.19.1",
+    "markdown-it": "^14.3.4",
+    "tough-cookie": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.134.0",
+    "@vscode/test-electron": "2.5.2",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.21"
+    },
+    "@vscode/markdown-it-katex": {
+      "katex": "$katex"
+    }
+  }
+}

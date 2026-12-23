@@ -1,0 +1,8 @@
+**
+!dist/extension.js
+!dist/THIRD-PARTY-NOTICES.txt
+!dist/katex/**
+!resources/csp.svg
+!resources/view.css
+!package.json
+!README.md
